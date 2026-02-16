@@ -4,6 +4,8 @@ const db = require("./db");
 const productRoutes = require("./routes/products");
 const subscribeRoutes = require("./routes/subscribe");
 const bookingRoutes = require("./routes/bookings");
+const quoteRoutes = require("./routes/quotes");
+
 
 
 
@@ -23,10 +25,12 @@ app.use((req, res, next) => {
     next();
 });
 
-// routes
+//  routing sources
 app.use("/api/products", productRoutes);
 app.use("/api/subscriptions", subscribeRoutes);
 app.use("/api/bookings", bookingRoutes);
+app.use("/api/quotes", quoteRoutes);
+
 
 
 
@@ -34,7 +38,7 @@ app.get("/", (req, res) => {
     res.send("Urban Harvest Hub API is running...");
 });
 
-// start server
+  // starting sever the oriogin poin
 app.listen(PORT, "0.0.0.0", () => {
     console.log(`Server is running on port ${PORT}`);
 });
@@ -46,6 +50,6 @@ app.use((err, req, res, next) => {
 });
 
 app.use((err, req, res, next) => {
-  console.error(err.stack);
-  res.status(500).json({ message: "Internal server error" });
+    console.error(err.stack);
+    res.status(500).json({ message: "Internal server error" });
 });
